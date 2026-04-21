@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chair Yoga for Senior Women – Feel Renewed, Move Freely</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fef7f9;
+      --warm-white: #fffbfc;
+      --blush: #f5d5e2;
+      --rose: #c4728e;
+      --deep-rose: #96476a;
+      --sage: #d4a0b0;
+      --deep-sage: #9a6070;
+      --charcoal: #2e1e26;
+      --mid-grey: #8a6878;
+      --light-border: #f0dde6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Mulish', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(196,114,142,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 80%, rgba(212,160,176,0.10) 0%, transparent 55%),
+        var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(196,114,142,0.14);
+      animation: slowSpin 30s linear infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,160,176,0.16);
+      animation: slowSpin 22s linear infinite reverse;
+    }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+    .hero-inner {
+      max-width: 780px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 1.1s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(36px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Mulish', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      border: 1px solid var(--blush);
+      border-radius: 40px;
+      padding: 6px 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      line-height: 1.18;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--mid-grey);
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 44px;
+      border-radius: 50px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 8px 28px rgba(196,114,142,0.28);
+    }
+    .btn-primary:hover {
+      background: var(--deep-rose);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(196,114,142,0.36);
+    }
+
+    .hero-note {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--mid-grey);
+    }
+
+    /* ── DIVIDER FLOURISH ── */
+    .flourish {
+      text-align: center;
+      padding: 20px 0 8px;
+      color: var(--blush);
+      font-size: 1.6rem;
+      letter-spacing: 0.3em;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 24px; }
+
+    .container { max-width: 860px; margin: 0 auto; }
+    .container-wide { max-width: 1060px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    h2.section-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.25;
+      color: var(--charcoal);
+      margin-bottom: 20px;
+    }
+    h2.section-title em { font-style: italic; color: var(--rose); }
+
+    .body-text {
+      font-size: 1.05rem;
+      color: var(--mid-grey);
+      max-width: 640px;
+    }
+
+    /* ── PAIN SECTION ── */
+    .pain { background: var(--warm-white); }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .pain-card {
+      background: var(--cream);
+      border: 1px solid var(--light-border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: box-shadow 0.25s;
+    }
+    .pain-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.06); }
+    .pain-icon { font-size: 2rem; margin-bottom: 12px; }
+    .pain-card h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+    .pain-card p { font-size: 0.9rem; color: var(--mid-grey); }
+
+    /* ── SOLUTION ── */
+    .solution { background: var(--cream); }
+
+    .solution-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-top: 48px;
+    }
+    @media (max-width: 680px) {
+      .solution-layout { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    .book-mockup {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .book-cover {
+      width: 240px;
+      height: 310px;
+      background: linear-gradient(135deg, #96476a 0%, #e8a8c0 100%);
+      border-radius: 6px 18px 18px 6px;
+      box-shadow: -10px 10px 40px rgba(0,0,0,0.18), 8px 0 0 rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      transform: rotate(-2deg);
+      transition: transform 0.3s;
+    }
+    .book-cover:hover { transform: rotate(0deg) scale(1.02); }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 20px;
+      background: rgba(0,0,0,0.12);
+      border-radius: 6px 0 0 6px;
+    }
+    .book-cover-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .book-cover-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .book-cover-icon { font-size: 2.8rem; margin: 12px 0; }
+
+    .solution-list { list-style: none; }
+    .solution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--light-border);
+      font-size: 0.97rem;
+      color: var(--charcoal);
+    }
+    .solution-list li:last-child { border-bottom: none; }
+    .check {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      background: var(--sage);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* ── WHAT'S INSIDE ── */
+    .inside { background: var(--warm-white); }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .chapter-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      border-left: 4px solid var(--sage);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .chapter-card:nth-child(even) { border-left-color: var(--rose); }
+    .chapter-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.07); }
+    .chapter-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+    .chapter-card:nth-child(even) .chapter-num { color: var(--rose); }
+    .chapter-card h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .chapter-card p { font-size: 0.85rem; color: var(--mid-grey); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: linear-gradient(160deg, #7a3858 0%, #502240 100%);
+      color: #fff;
+    }
+    .testimonials .section-label { color: rgba(255,255,255,0.6); }
+    .testimonials h2.section-title { color: #fff; }
+    .testimonials h2.section-title em { color: var(--blush); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 30px;
+      transition: background 0.25s;
+    }
+    .testi-card:hover { background: rgba(255,255,255,0.16); }
+    .stars { color: #f4c04c; font-size: 0.9rem; margin-bottom: 14px; }
+    .testi-quote {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      opacity: 0.95;
+    }
+    .testi-author { font-size: 0.82rem; opacity: 0.7; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ── ABOUT AUTHOR ── */
+    .author { background: var(--cream); }
+    .author-layout {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .author-layout { grid-template-columns: 1fr; }
+    }
+    .author-avatar {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--rose));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      box-shadow: 0 6px 24px rgba(196,114,142,0.22);
+    }
+    .author h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .author-title { font-size: 0.85rem; color: var(--rose); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; }
+    .author p { font-size: 0.97rem; color: var(--mid-grey); margin-bottom: 12px; }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--warm-white); }
+    .pricing-box {
+      max-width: 500px;
+      margin: 48px auto 0;
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.08);
+      border: 1px solid var(--light-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--rose), var(--sage));
+    }
+    .price-was {
+      font-size: 1rem;
+      color: var(--mid-grey);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    .price-now {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--deep-rose);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .price-sub { font-size: 0.85rem; color: var(--mid-grey); margin-bottom: 32px; }
+    .pricing-perks { list-style: none; text-align: left; margin-bottom: 36px; }
+    .pricing-perks li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 0;
+      font-size: 0.93rem;
+      border-bottom: 1px solid var(--light-border);
+      color: var(--charcoal);
+    }
+    .pricing-perks li:last-child { border-bottom: none; }
+    .perk-icon { color: var(--deep-sage); font-size: 1rem; }
+    .guarantee {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--mid-grey);
+      line-height: 1.6;
+    }
+    .guarantee strong { color: var(--rose); }
+
+    /* ── FAQ ── */
+    .faq { background: var(--cream); }
+    .faq-list { margin-top: 48px; }
+    .faq-item {
+      border-bottom: 1px solid var(--light-border);
+      padding: 22px 0;
+    }
+    .faq-q {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.08rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-q::after { content: '+'; color: var(--rose); font-size: 1.4rem; font-family: sans-serif; }
+    .faq-a {
+      font-size: 0.93rem;
+      color: var(--mid-grey);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 14px; }
+    .faq-item.open .faq-q::after { content: '−'; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(160deg, var(--rose) 0%, var(--deep-rose) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 100px 24px;
+    }
+    .final-cta h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .final-cta p { font-size: 1.05rem; opacity: 0.88; max-width: 500px; margin: 0 auto 40px; }
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--deep-rose);
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 44px;
+      border-radius: 50px;
+      transition: transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.28); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">A Complete Wellness Guide</span>
+    <h1>Chair Yoga<br/>for <em>Senior Women</em></h1>
+    <p class="hero-sub">Gentle, restorative movements you can do from any chair — no experience needed. Rebuild strength, ease pain, and feel alive again.</p>
+    <a href="#pricing" class="btn-primary">Get Instant Access →</a>
+    <p class="hero-note">📖 Instant digital download &nbsp;·&nbsp; 30-day money-back guarantee</p>
+  </div>
+</section>
+
+<div class="flourish">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<!-- ═══════════ PAIN POINTS ═══════════ -->
+<section class="pain">
+  <div class="container-wide reveal">
+    <span class="section-label">Does this sound familiar?</span>
+    <h2 class="section-title">You want to move your body,<br/><em>but something holds you back.</em></h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">😔</div>
+        <h3>Joint Pain & Stiffness</h3>
+        <p>Mornings feel like you need an hour just to get going. Your knees, hips, or back ache at the thought of exercise.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😰</div>
+        <h3>Fear of Falling</h3>
+        <p>Traditional yoga or fitness classes feel risky. You worry about losing balance and hurting yourself.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😞</div>
+        <h3>Feeling Left Behind</h3>
+        <p>Classes move too fast. You leave more frustrated than refreshed, like exercise just isn't for you anymore.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😴</div>
+        <h3>Low Energy & Poor Sleep</h3>
+        <p>You feel tired but restless. You know movement would help — you just don't know where to safely start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SOLUTION ═══════════ -->
+<section class="solution">
+  <div class="container-wide reveal">
+    <div class="solution-layout">
+      <div class="book-mockup">
+        <div class="book-cover">
+          <div class="book-cover-icon">🪑</div>
+          <div class="book-cover-title">Chair Yoga for Senior Women</div>
+          <div class="book-cover-sub">Move Freely · Feel Renewed</div>
+        </div>
+      </div>
+      <div>
+        <span class="section-label">The Solution</span>
+        <h2 class="section-title">Finally — yoga designed<br/><em>just for you.</em></h2>
+        <p class="body-text" style="margin-bottom:28px;">This ebook meets you exactly where you are. Every pose is done seated or with a chair for support — so you get all the benefits of yoga with none of the risk.</p>
+        <ul class="solution-list">
+          <li><span class="check">✓</span> Reduces joint pain and morning stiffness</li>
+          <li><span class="check">✓</span> Improves balance, posture & coordination</li>
+          <li><span class="check">✓</span> Boosts energy and lifts your mood</li>
+          <li><span class="check">✓</span> Deepens sleep and eases anxiety</li>
+          <li><span class="check">✓</span> No mat, gym, or prior experience needed</li>
+          <li><span class="check">✓</span> Just 15–20 minutes a day is enough</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHAT'S INSIDE ═══════════ -->
+<section class="inside">
+  <div class="container-wide reveal">
+    <span class="section-label">What you'll get</span>
+    <h2 class="section-title">Everything inside the guide</h2>
+    <p class="body-text">Step-by-step photos, clear instructions, and thoughtful progressions — written in plain English for real women.</p>
+    <div class="chapters-grid">
+      <div class="chapter-card">
+        <div class="chapter-num">Chapter 1</div>
+        <h3>Why Chair Yoga Works</h3>
+        <p>The science behind seated movement — and why it's often more effective than standing yoga for seniors.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Chapter 2</div>
+        <h3>Breath is Everything</h3>
+        <p>Simple breathing techniques that calm your nervous system, reduce pain signals, and energize your day.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Chapter 3</div>
+        <h3>Morning Wake-Up Flow</h3>
+        <p>A gentle 15-minute seated sequence to release overnight stiffness and start your day feeling open.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Chapter 4</div>
+        <h3>Strength & Stability Poses</h3>
+        <p>Build core and leg strength safely — the foundation for better balance and fall prevention.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Chapter 5</div>
+        <h3>Flexibility & Joint Care</h3>
+        <p>Targeted stretches for hips, spine, shoulders, and knees that ease pain and restore range of motion.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Chapter 6</div>
+        <h3>Relaxation & Better Sleep</h3>
+        <p>Evening wind-down poses and guided relaxation practices to help you fall asleep and stay asleep.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Bonus</div>
+        <h3>4-Week Starter Plan</h3>
+        <p>A day-by-day schedule so you always know exactly what to do — and build a habit that actually sticks.</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">Bonus</div>
+        <h3>Printable Quick-Reference Cards</h3>
+        <p>One-page pose guides you can print and keep beside your chair for easy reference anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="testimonials">
+  <div class="container-wide reveal">
+    <span class="section-label">Real women, real results</span>
+    <h2 class="section-title">They started exactly<br/><em>where you are now.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"I've had knee replacement surgery and was afraid to try any exercise. This guide changed everything. My mornings are completely different now — I actually look forward to getting up."</p>
+        <div class="testi-author">— Margaret T., 72 · Florida</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"I bought three different yoga books and couldn't use any of them. This one is the first that truly speaks to me. The illustrations are clear, the language is kind, and I finally feel capable."</p>
+        <div class="testi-author">— Doris W., 68 · Ohio</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"My doctor recommended gentle movement for my arthritis. I'm so glad I found this. My hands and shoulders feel so much looser. I do the morning flow every single day."</p>
+        <div class="testi-author">— Carol S., 74 · Oregon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ AUTHOR ═══════════ -->
+<section class="author">
+  <div class="container reveal">
+    <span class="section-label">Your Guide</span>
+    <div class="author-layout" style="margin-top:40px;">
+      <div class="author-avatar">🌿</div>
+      <div>
+        <h3>Written by a Certified Yoga Therapist</h3>
+        <div class="author-title">Yoga Therapist · Senior Wellness Specialist</div>
+        <p>With over 15 years of experience working with women 60 and older, this guide was born from real studio sessions, real questions, and real bodies — not textbooks.</p>
+        <p>Every pose, every sequence, and every modification has been tested with seniors just like you. The goal was simple: create something that actually works for the bodies we live in today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section class="pricing" id="pricing">
+  <div class="container reveal" style="text-align:center;">
+    <span class="section-label">Get the guide today</span>
+    <h2 class="section-title">Start feeling better<br/><em>this week.</em></h2>
+    <div class="pricing-box">
+      <p class="price-was">Regular price: $27</p>
+      <div class="price-now">$17</div>
+      <p class="price-sub">One-time payment · Instant download · Keep forever</p>
+      <ul class="pricing-perks">
+        <li><span class="perk-icon">📗</span> Complete Chair Yoga for Senior Women ebook</li>
+        <li><span class="perk-icon">📅</span> 4-Week Day-by-Day Starter Plan</li>
+        <li><span class="perk-icon">🖨️</span> Printable Pose Quick-Reference Cards</li>
+        <li><span class="perk-icon">📱</span> Works on phone, tablet, or computer</li>
+        <li><span class="perk-icon">♾️</span> Yours to keep — no subscription</li>
+      </ul>
+      <a href="#" class="btn-primary" style="width:100%;display:block;text-align:center;">Yes! I Want Instant Access →</a>
+      <p class="guarantee">🛡️ <strong>30-Day Money-Back Guarantee.</strong> If you're not completely satisfied, email us within 30 days for a full refund — no questions asked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="faq">
+  <div class="container reveal">
+    <span class="section-label">Questions?</span>
+    <h2 class="section-title">We've got answers</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Do I need any yoga experience?</div>
+        <div class="faq-a">Not at all! This guide is written for complete beginners. Every move is explained step-by-step with clear, friendly language and illustrations.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I have a health condition or limited mobility?</div>
+        <div class="faq-a">The entire book is built around modifications and gentle movement. Most poses have multiple options depending on your comfort level. That said, always check with your doctor before starting any new exercise program.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What format is the ebook? How do I access it?</div>
+        <div class="faq-a">The ebook is delivered as a PDF. Right after purchase you'll receive a download link via email. You can read it on any phone, tablet, or computer, or print it out at home.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much time do I need each day?</div>
+        <div class="faq-a">Sessions range from 10 to 25 minutes depending on the sequence. The 4-week plan is designed to fit comfortably into a busy morning — or any time of day you prefer.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if it doesn't work for me?</div>
+        <div class="faq-a">You're protected by a 30-day full money-back guarantee. If you're unsatisfied for any reason, just send us an email and we'll refund you immediately — no hassle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FINAL CTA ═══════════ -->
+<section class="final-cta">
+  <h2>Your body deserves<br/>to feel good again.</h2>
+  <p>Thousands of senior women have already reclaimed their mobility, energy, and joy. Today is the perfect day to begin.</p>
+  <a href="#pricing" class="btn-white">Get Instant Access for $17 →</a>
+</section>
+
+<footer>
+  <p>© 2025 Chair Yoga for Senior Women &nbsp;·&nbsp; All Rights Reserved &nbsp;·&nbsp; <a href="#" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="#" style="color:inherit;">Contact</a></p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
